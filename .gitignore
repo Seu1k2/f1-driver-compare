@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+cache/
+fastf1_cache/
+data/
+.env
+.env.local
+node_modules/
+.next/
+.DS_Store
+Thumbs.db
