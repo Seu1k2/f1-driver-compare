@@ -17,6 +17,8 @@ df['lap_time_ms'] = to_ms(df['LapTime'])
 df['sector1_ms'] = to_ms(df['Sector1Time'])   # 섹터1 시간 컬럼 이름
 df['sector2_ms'] = to_ms(df['Sector2Time'])
 df['sector3_ms'] = to_ms(df['Sector3Time'])
+df['pit_in_time_ms'] = to_ms(df['PitInTime'])   # 피트 들어간 시각
+df['pit_out_time_ms'] = to_ms(df['PitOutTime'])   # 피트 나온 시각
 
 # 3. 피트 들어갔나? (PitInTime에 값이 있으면 True)
 df['pit_in'] = df['PitInTime'].notna()
@@ -47,9 +49,10 @@ with engine.begin() as conn:
         'SpeedST': 'speed_st',
         'Position': 'position',
         'IsAccurate': 'is_accurate',
-    })[['race_id', 'driver_code', 'lap_number', 'lap_time_ms',
+    })[['race_id', 'driver_code', 'lap_number', 'lap_time_ms', 
         'sector1_ms', 'sector2_ms', 'sector3_ms', 'compound',
-        'tyre_life', 'stint', 'pit_in', 'speed_st', 'position', 'is_accurate']]
+        'tyre_life', 'stint', 'pit_in', 'speed_st', 'position', 'is_accurate',
+        'pit_in_time_ms', 'pit_out_time_ms']]
     laps.to_sql('laps', conn, if_exists='append', index=False)
 
 print('완료!', len(laps), '랩 저장')

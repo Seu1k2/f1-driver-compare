@@ -14,3 +14,13 @@ SELECT driver_code, lap_number,
 FROM laps
 WHERE is_accurate = false
 ORDER BY lap_number, driver_code;
+
+-- 분석 3: 피트레인 시간 (셀프 조인: 들어간 랩 + 다음 랩)
+SELECT a.driver_code,
+       a.lap_number                                    AS pit_lap,
+       (b.pit_out_time_ms - a.pit_in_time_ms) / 1000.0 AS pit_lane_sec
+FROM laps a
+JOIN laps b
+  ON b.driver_code = a.driver_code
+ AND b.lap_number  = a.lap_number + 1
+WHERE a.pit_in = true;
