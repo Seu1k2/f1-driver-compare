@@ -24,3 +24,17 @@ JOIN laps b
   ON b.driver_code = a.driver_code
  AND b.lap_number  = a.lap_number + 1
 WHERE a.pit_in = true;
+
+-- 분석 4: 타이어 데그 (스틴트별 기울기, ms/랩)
+-- 연료 보정: 결과 기울기 + 55ms (랩당 연료 효과 추정값)
+SELECT driver_code, stint, compound,
+       COUNT(*)                                              AS laps,
+       MIN(tyre_life)                                        AS first_life,
+       MAX(tyre_life)                                        AS last_life,
+       ROUND(AVG(lap_time_ms) / 1000.0, 3)                   AS avg_sec,
+       ROUND(regr_slope(lap_time_ms, tyre_life)::numeric, 1) AS ms_per_lap
+FROM laps
+WHERE is_accurate = true
+GROUP BY driver_code, stint, compound
+ORDER BY driver_code, stint;
+
